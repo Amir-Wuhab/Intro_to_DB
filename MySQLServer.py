@@ -1,3 +1,5 @@
+import os
+
 import mysql.connector
 from mysql.connector import Error
 
@@ -8,9 +10,9 @@ def create_database():
     try:
         
         connection = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="REMOVED"  
+            host=os.environ.get("MYSQL_HOST", "localhost"),
+            user=os.environ.get("MYSQL_USER", "root"),
+            password=os.environ.get("MYSQL_PASSWORD", ""),
         )
         
         
